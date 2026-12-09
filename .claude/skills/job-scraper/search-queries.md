@@ -29,13 +29,13 @@ The user's own boards are the primary list. Domains go into WebSearch's `allowed
 | Himalayas | `himalayas.app` | Remote legal roles | Most remote legal roles there are US-only: keep only those open to India, APAC or worldwide. |
 | Remote.com | - | - | **Closed.** remote.com/jobs said on 2026-12-09: "Remote Jobs has closed. You can no longer search or apply for jobs." Not searched. Remote roles come from Himalayas and the remote boards under Secondary. |
 | Glassdoor India | `glassdoor.co.in` | Broad coverage, plus company reviews for fit checks | Listing pages are common; store only posting URLs. |
-| CareerHound | *unconfirmed* | - | Could not identify this site on 2026-12-09. Skip it until the user gives its URL, then add its domain here. |
+| CareerHound | `careerhound.io` | Legal category, filtered to India: `https://www.careerhound.io/job-search/all?categories=legal&countries=IN` | Aggregator (company career sites). Signed out, company names and descriptions are masked and there is no public page per job: the listing gives title, company slug, city, experience band and publish time. Read it with `--embedded-jobs` (Direct listing pages). The user opens the listing, signed in, to apply. |
 
 ### How each board is reached (checked 2026-12-09 from the `ai-job-search` cloud environment)
 
 | Board | Direct fetch | Why | Use |
 |---|---|---|---|
-| LawBhoomi, LegalAlphabet, LiveLaw, Internshala, Himalayas API | Yes | robots.txt allows it, pages return listings | **Direct listing pages** below, then WebSearch for extra coverage |
+| LawBhoomi, LegalAlphabet, LiveLaw, Internshala, Himalayas API, CareerHound | Yes | robots.txt allows it, pages return listings | **Direct listing pages** below, then WebSearch for extra coverage |
 | foundit, LawSikho | Allowed but not useful | Listings load by JavaScript, the HTML has no postings | WebSearch only |
 | Lawctopus, Naukri, LinkedIn | **No** | robots.txt disallows automated agents (`Claude-User`) | WebSearch only (the search engine's index), or the user's own browser locally. Never fetch these with `fetch_page.py` or WebFetch. |
 | Indeed India, Glassdoor India | **No** | Bot protection returns 403 | WebSearch only, or the user's own browser locally |
@@ -227,6 +227,7 @@ python3 tools/listing_links.py "<temp dir>/<name>.html" --base '<page URL>' --ma
 | `https://legalalphabet.com/india/jobs/entry-level` | `/job/` | `.` | Small, but squarely in band |
 | `https://www.livelaw.in/job-updates` | `/job-updates/[a-z0-9-]+-[0-9]+$` | `.` | Includes PSU / government legal posts and some litigation firms |
 | `https://internshala.com/internships/law-internship/` | `/internship/detail/` | `.` | Titles are generic ("Law/Legal"): take the company from the URL slug after `-at-` |
+| `https://www.careerhound.io/job-search/all?categories=legal&countries=IN` | `--embedded-jobs` (no `--match`) | - | Prints the 20 newest India legal jobs with `company` (a slug, e.g. `razorpay`), `locations`, `published`, `experience` (a band such as `0-2`, `2-5`, `5-10`) and `work_mode`. Apply the Experience filter on the band (`5-10` and `10+` drop). Store the printed `url` (listing URL + `#job-<id>`) and flag "⚠ sign in on CareerHound to see details". `countries=IN` is the working filter; `country=` is ignored |
 | `https://himalayas.app/jobs/api/search?q=legal&country=India`, then `...?q=paralegal&worldwide=true` | (JSON API) | - | Read the JSON directly (`pubDate` is a unix timestamp). Use `/jobs/api/search`: the plain `/jobs/api?q=` ignores the query. Keep only roles whose location restrictions include India, APAC or worldwide |
 
 A page that fails, or returns 0 links, is logged in the run summary and covered by WebSearch for that board; do not retry it in the same run.

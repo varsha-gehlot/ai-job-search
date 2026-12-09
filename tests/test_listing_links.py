@@ -53,6 +53,29 @@ class ListingLinks(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
 
+    def test_embedded_jobs_reads_next_data(self):
+        record = {
+            "applicationUrl": None, "company": {"slug": "acme-corp", "name": "xY9q"},
+            "employmentTypes": ["FULL_TIME"], "experienceLevel": "0-2", "id": "2508040293",
+            "locations": ["Bangalore, Karnataka, India"], "published": "2026-12-08T12:54:18",
+            "title": "Executive,  Group Compliance", "workArrangement": "On-site",
+        }
+        payload = '0:["x"]\n5:' + json.dumps({"jobs": [record, record]})
+        chunk = json.dumps(payload)[1:-1]
+        self.page.write_text(f'<script>self.__next_f.push([1,"{chunk}"])</script>', encoding="utf-8")
+        base = "https://www.careerhound.io/job-search/all?categories=legal&countries=IN"
+        result = run(self.page, "--base", base, "--embedded-jobs")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), [{
+            "title": "Executive, Group Compliance", "url": base + "#job-2508040293", "company": "acme-corp",
+            "locations": ["Bangalore, Karnataka, India"], "published": "2026-12-08T12:54:18",
+            "experience": "0-2", "work_mode": "On-site", "employment_types": ["FULL_TIME"],
+        }])
+
+    def test_match_required_without_embedded_jobs(self):
+        result = run(self.page, "--base", "https://lawbhoomi.com/")
+        self.assertNotEqual(result.returncode, 0)
+
     def test_rejects_non_http_base(self):
         result = run(self.page, "--base", "file:///etc/passwd", "--match", ".")
         self.assertNotEqual(result.returncode, 0)

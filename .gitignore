@@ -29,6 +29,9 @@ salary_data.json
 **/job_scraper/seen_jobs.json.bak-*
 **/job_scraper/notion_sync.json
 **/job_scraper/*.md
+# Daily job history (tools/job_history.py): kept on this machine only, since the
+# fork is public and the history shows what the user is applying for.
+**/job_scraper/history/
 *_BehavioralReport.pdf
 linkedin_Profile.pdf
 
