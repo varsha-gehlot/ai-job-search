@@ -178,3 +178,14 @@ Escape these wherever they appear in body text:
 - Export as PDF to preserve formatting
 - Name files clearly: "[Your Name] CV" and "[Your Name] Cover Letter"
 - Follow all employer instructions regarding anonymity or specific materials
+
+## Indian Legal Applications (this fork)
+
+Most law-firm and many in-house postings on Lawctopus, LawBhoomi, LawSikho and LiveLaw say "send your CV to <email> with the subject <X>". For these, the email body **is** the cover letter, and recruiters often read nothing else.
+
+- **Draft the application email as well as (or, if the posting asks for no cover letter, instead of) the LaTeX letter.** Save it as `cover_letters/cover_<company>_<role>_email.txt` next to the letter (the `cover_` prefix keeps it under the `.gitignore` rule for personal application files). It is a draft for the user to send; never send it.
+- **Subject line:** copy the posting's required subject exactly (e.g. "Application - Associate, Corporate Department"). If none is given: "Application for <Role> - <Name> - <PQE> PQE".
+- **Body:** 120-180 words. Salutation "Dear Hiring Manager," (or the named partner / HR person when the posting names one; "Dear Sir/Ma'am," is acceptable for chambers and smaller firms). Paragraph 1: the role, where it was seen, and current position with PQE. Paragraph 2: two or three specific matters the candidate has worked on that match the posting's practice area (from `01-candidate-profile.md` only). Paragraph 3: availability / notice period, and current and expected CTC **only if the posting asks** - ask the user for the figures, never guess them. Close with "Regards," and the name, phone, and enrolment number if the user wants it shown.
+- **Attachments:** CV as PDF named `<Name>_CV_<Role>.pdf`. Add a writing sample only when the posting asks for one, and remind the user to redact client names from it.
+- **Internship applications:** state the university, year of study (or graduation year), the internship period asked for (dates), and whether the user can intern offline in that city. Keep it under 150 words.
+- The same writing rules apply as for the letter: no em-dashes, no clichés ("I am writing to express my keen interest"), every claim traceable to the profile, and the echo-trap check from `10-echo-traps.md`.

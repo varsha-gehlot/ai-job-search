@@ -3,9 +3,10 @@ name: scrape
 description: >
   Finds new job postings matching your profile via the portal-search CLIs installed
   in .agents/skills/ (copied from community-portals or built with /add-portal), with
-  WebSearch as the fallback. Deduplicates across runs. Triggers on: job scrape, find jobs, search jobs, new jobs, job search,
-  scrape jobs, /scrape
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(bun --version), Bash(python tools/job_key.py:*), Bash(python3 tools/job_key.py:*), Bash(python tools/scrape_state.py:*), Bash(python3 tools/scrape_state.py:*), WebFetch, WebSearch, Agent, AskUserQuestion
+  WebSearch as the fallback. Deduplicates across runs and keeps a dated history. This fork targets legal-domain,
+  non-litigation roles and internships in India or remote. Triggers on: job scrape, find jobs, search jobs, new jobs,
+  job search, scrape jobs, legal jobs, law jobs, internships, daily job search, /scrape, /scrape daily
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(bun --version), Bash(python tools/job_key.py:*), Bash(python3 tools/job_key.py:*), Bash(python tools/scrape_state.py:*), Bash(python3 tools/scrape_state.py:*), Bash(python tools/job_history.py:*), Bash(python3 tools/job_history.py:*), WebFetch, WebSearch, Agent, AskUserQuestion
 ---
 
 # Job Scraper
@@ -24,6 +25,16 @@ AI Job Search ships no portal CLIs: users copy the ones for their market from
 It deduplicates against previously seen jobs and the application tracker, and
 presents new matches with a quick fit assessment.
 
+## India legal fork notes
+
+This copy of the skill is set up for one search: **legal-domain roles in India or remote, no litigation, about 1-2 years of experience, plus internships**. `search-queries.md` holds the portals, queries and filters; these notes say how they change the steps below.
+
+- **No portal CLIs are installed for the Indian boards**, so every run takes the **1c** path. Pass each portal's domain in WebSearch's `allowed_domains` parameter and plain keywords in `query`: the search tool ignores `site:` written into the query text.
+- **Network.** In a cloud session whose environment does not allow the job sites, WebFetch on a posting fails with a DNS error (`ENOTFOUND`). Then judge the job from the search result's title, snippet and URL alone (they usually carry the PQE band, city and "Apply by" date on Lawctopus, LawBhoomi and foundit), mark it `detail: snippet-only` in its `flags`, and never retry the host in the same run. When the environment does allow them, fetch the **Direct listing pages** in `search-queries.md` first.
+- **Browser.** When Claude in Chrome tools are available (a local run with the extension), use them for LinkedIn, Naukri, Indeed, foundit and Glassdoor as `search-queries.md` step 5 describes. Read only; never apply or send messages from the user's accounts.
+- **Filters.** Step 3 applies the Litigation, Experience, Internship and Remote eligibility filters from `search-queries.md` before assigning fit. A job a filter drops is stored with `status: "skipped"` and a short `skip_reason`, so it is never shown again and the daily history can count it.
+- **History.** Step 4.9 writes the dated history after every run.
+
 ## Invocation
 
 The user triggers this skill by saying things like:
@@ -36,6 +47,7 @@ Optional arguments:
 - A focus area, e.g. "/scrape data science" or "/scrape geophysics"
 - "broad" to run all search categories, e.g. "/scrape broad"
 - "health" to run the portal health check only (Step 4.75), without searching, deduplicating, or presenting jobs - e.g. "/scrape health", or "/scrape health <portal-name>" to probe one portal even if disabled
+- "daily" for the unattended daily run (a scheduled task, or the user asking for "today's jobs"): run the **Daily run plan** in `search-queries.md` instead of the top 3 categories, ask no questions (skip any `AskUserQuestion`; note anything that needed the user in the summary instead), and finish with Step 4.9's history and the Step 5 table. Run every step that writes state - a daily run is how the history grows.
 
 ---
 
@@ -91,7 +103,7 @@ Use `WebSearch` for:
 - Any portal whose CLI fails at runtime
 - When bun is unavailable (Step 1a failed)
 
-Use the site-specific query strings from `search-queries.md` directly as WebSearch queries for these portals.
+Run the plain terms from `search-queries.md` as WebSearch queries, scoping each one to its portal with the `allowed_domains` parameter (the portal table in `search-queries.md` gives each domain). Do not rely on `site:` inside the query text: the WebSearch tool does not honour it, and the results come back from unrelated sites. A result whose URL is not on the requested domain is discarded, except an employer's own careers page for the same role.
 
 Tag each fallback result as WebSearch-sourced, keeping the portal tag when the fallback stands in for an installed portal whose CLI failed. Step 4 persists this as the entry's `source`, and Step 5 reports which portals ran on the fallback this run.
 
@@ -156,6 +168,16 @@ For each new job, do a rapid fit check (NOT the full evaluation from `04-job-eva
 - **Low match**: Role requires significant skills you lack
 
 **Employment type:** while reading the posting for this check, note how it says the engagement is structured and record it as `employment_type` in Step 4 - one of `full_time`, `part_time`, `contract`, `freelance`, or `null`. Take it only from what the posting itself states, in its text or in the portal's `detail` output from Step 2 ("permanent", "6-month contract", "freelance", "part-time"); a posting that says nothing, or says something ambiguous, is `null`. Never infer it from the title, the company or the portal.
+
+**Legal-domain filters (this fork):** before assigning a match level, apply the **Filters** section of `search-queries.md` in this order: Litigation filter, Experience filter, Internship rules, Remote eligibility. A job a filter drops is not presented: store it with `status: "skipped"`, its `fit` from the evidence (usually `low`), and a `skip_reason` of a few words (`litigation`, `needs 5+ yrs PQE`, `US-only remote`, `not legal domain`, `deadline passed`). A filter that flags (⚠) keeps the job and adds the flag text to its `flags` list. Then record these descriptive fields for the history, taken only from the posting or its search snippet, `null` when not stated:
+- `role_type`: `internship` or `job`
+- `experience`: the band as written ("PQE 0-2 Yrs", "1-3 years", "freshers")
+- `location`: city or "Remote (India)" / "Remote (worldwide)"
+- `work_mode`: `on-site`, `hybrid`, `remote` or `null`
+- `practice_area`: e.g. "corporate/M&A", "contracts", "compliance", "IP", "legal research", "LPO"
+- `flags`: list of the ⚠ texts (may be empty)
+
+Fit levels for this search: **High** = non-litigation legal role in the candidate's experience band (or an internship) in a practice area the profile supports; **Medium** = legal role in band but in a practice area the profile does not yet show, or a role with a ⚠ flag; **Low** = stretch band (3+ yrs) or weak domain overlap. Until CLAUDE.md's profile is filled in from the resume, judge practice-area support as Medium rather than guessing.
 
 **Language override:** before assigning a match level, check the posting against `04-job-evaluation.md`'s Language Gate (a required language you haven't declared at all in your CLAUDE.md Languages table). A required language that's entirely undeclared overrides skill fit: mark it **Low** regardless of how well the skills align, and name it in the highlight bullets so it isn't buried under an otherwise-good-looking match. A **declared** language at a requirement that reads higher than your declared level is *not* an override — score fit normally, but add a red-flag bullet under that job's highlights (Step 5) quoting the posting's requirement next to your declared level, so the gap is visible without being auto-downgraded.
 
@@ -252,6 +274,18 @@ Scraper-based portal CLIs rot silently: when a portal changes its markup, the pa
 
 **Probe-only mode (`/scrape health`).** Skip Steps 1-4 and this step's free pass (there is no fresh run to scan); instead probe every installed portal directly - enabled ones by default, a disabled one only when named explicitly (e.g. `/scrape health <portal-name>`). With no portal installed there is nothing to probe: print the `no portals installed:` line and stop. Each portal gets the sentinel probe above, the degraded criteria applied to whatever it returns, and - since the user explicitly asked for diagnosis - one `detail` fetch on the first result of each healthy portal (description must be readable decoded text; a failure downgrades to degraded). Report all statuses in this mode, including healthy. Volume stays bounded: one search, at most one retry, at most one detail per portal.
 
+### Step 4.9: Write the Job-Search History
+
+After `scrape_state.py store`, write today's history (use today's date in the user's time zone, India Standard Time unless the user says otherwise):
+
+```bash
+python3 tools/job_history.py --date YYYY-MM-DD
+```
+
+It reads `job_scraper/seen_jobs.json` and writes `job_scraper/history/YYYY-MM-DD.md` (today's kept jobs, best fit first, plus what the filters removed and why), refreshes `job_scraper/history/all_jobs.csv` (every job ever seen, newest first, opens in Excel or Google Sheets) and `job_scraper/history/index.md` (one line per day). It prints a one-line JSON summary; quote its `kept_today` and `filtered_today` numbers in Step 5. Never edit these files by hand: they are regenerated from the state file on every run, so a hand edit is lost.
+
+If the run stored nothing new, still run the tool so the day appears in the index with zero jobs - an empty day is a result, not a missing run.
+
 ### Step 5: Present Results
 
 Present new jobs in a table sorted by fit (high first). When Step 1b skipped
@@ -284,9 +318,11 @@ no portals installed: every result came from WebSearch. Portal CLIs for your mar
 health: <portal-name> - degraded (company null on all 12 results); parsing anchors in .agents/skills/<portal-name>/url-reference.md
 health: <portal-name> - broken (0 results for the SKILL.md test query and a broader retry); parsing anchors in .agents/skills/<portal-name>/url-reference.md
 
-| # | Fit | Title | Company | Location | Deadline | URL |
-|---|-----|-------|---------|----------|----------|-----|
-| 1 | High | ... | ... | ... | ... | [Link](...) |
+| # | Fit | Type | Title | Company | Location | Experience | Deadline | URL |
+|---|-----|------|-------|---------|----------|------------|----------|-----|
+| 1 | High | Job / Internship | ... | ... | ... | PQE 0-2 Yrs | ... | [Link](...) |
+
+Filtered out today: N (litigation: a, experience too senior: b, remote not open to India: c, deadline passed: d). History: job_scraper/history/YYYY-MM-DD.md
 
 If Step 2.5 flagged a mass-posting pattern, note it in the Title cell (e.g. "Frontend Developer (posted in 6 cities)") rather than burying it. Do the same for a declared-language-insufficient-level flag from the Language Gate (e.g. "Backend Engineer ⚠ fluent English required") - both are signals the user should see at a glance, not just in the detail highlights below.
 
@@ -303,7 +339,7 @@ LinkedIn search links:
 - Role/team-peer search link, for the warm-intro / informational-outreach path
 ```
 
-After presenting, ask:
+After presenting, ask (in `daily` mode, end with this line as a statement instead of asking, since no one may be there to answer):
 > "Want me to evaluate any of these in detail? Just give me the number(s)."
 
 If the user picks a number, invoke the **job-application-assistant** skill workflow (fit evaluation first, then CV + cover letter if approved).

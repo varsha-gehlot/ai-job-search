@@ -52,6 +52,24 @@ Judge the level comparison the same way you judge everything else in this framew
 
 **Worked example:** a candidate whose Languages table lists Spanish (Native) and English (B1/B2). A posting requiring "fluent Russian" → **FAIL**, Russian isn't declared at all. A posting requiring "fluent English" → **FLAG**, English is declared but "fluent" plausibly exceeds B1/B2 — score and draft the application, but tell the candidate this posting's bar may be a stretch and let them decide. A posting requiring "conversational English" or unspecified English → **PASS**, B1/B2 clears a "conversational" bar cleanly.
 
+## India Legal Gate — run before scoring (this fork)
+
+The candidate wants **legal-domain, non-litigation** work in **India or remote**, at about **1-2 years of experience**, and is also open to **internships**. Run these checks after the Language Gate and before scoring. The full keyword lists are in `.claude/skills/job-scraper/search-queries.md` under **Filters**; this section is how they apply to a full evaluation.
+
+| Check | FAIL (hard stop, quote the posting line) | FLAG (score normally, surface in the report) |
+|---|---|---|
+| **Litigation** | The role's main work is litigation, disputes, arbitration practice, court appearances or drafting pleadings; or it is a litigation chamber / "Office of Adv." with no stated corporate-advisory focus | A minor contentious component in a mainly advisory role ("liaise with external counsel on disputes", "legal notices") |
+| **Experience** | Minimum of 4+ years PQE, or a senior title whose band is clearly above the candidate | Minimum of exactly 3 years; or the posting says "PQE" and the profile's experience is not clearly post-qualification |
+| **Qualification** | Requires a foreign licence (US bar, ABA paralegal certificate, UK SRA) | Requires Bar Council enrolment / AIBE, CS (ICSI), LLM, or a named certification the profile does not show |
+| **Remote eligibility** | Remote but restricted to another country | Remote and silent on where it hires from |
+| **Internship** | - | "Only currently enrolled students"; unpaid; offline-only in a city the candidate has not named |
+
+**Experience Match note:** count PQE (post-qualification experience, from enrolment or graduation) separately from pre-qualification internships. Law-school internships are evidence of practice-area exposure, not PQE; never present them as years of experience.
+
+**Indian law knowledge areas** (use to judge Technical Skills Match for legal postings; the candidate's actual strengths come from `01-candidate-profile.md`): Indian Contract Act 1872, Companies Act 2013 and secretarial compliance, SEBI (LODR, PIT) regulations, FEMA and FDI, Insolvency and Bankruptcy Code 2016, Digital Personal Data Protection Act 2023, Information Technology Act 2000, labour codes and POSH Act 2013, Trade Marks Act 1999, Copyright Act 1957, Patents Act 1970, Arbitration and Conciliation Act 1996 (advisory drafting only), stamp duty and registration. Tools that recur in postings: SCC Online, Manupatra, Westlaw India, LexisNexis, CLM platforms (e.g. Ironclad, SpotDraft, DocuSign CLM), MS Word redlining.
+
+**Pay and terms:** Indian postings state pay as CTC in lakhs per annum (LPA) or a monthly stipend for internships. Many law-firm posts ask applicants to state current and expected compensation and notice period in the application email: note this in the evaluation so the application includes it, but never invent the numbers - ask the user.
+
 ## Scoring Dimensions
 
 Evaluate each job posting against these five dimensions:
@@ -101,6 +119,8 @@ Does the role and company culture match the behavioral profile?
 - Remote with occasional office: PASS
 - Requires relocation: FAIL (deal-breaker)
 - Frequent international travel: FLAG (discuss with user)
+
+**This fork (India / remote):** any city in India, on-site or hybrid, is PASS - the user asked for India or remote. Until the user names a home city or preferred cities, add a one-line note with the city so they can judge relocation. Remote roles open to India, APAC or worldwide: PASS. Remote roles restricted to another country, or roles requiring a move abroad: FAIL.
 
 ### 5. Career Alignment & Motivation (0-100)
 Does this role advance career goals and contain tasks that energize?
@@ -182,7 +202,7 @@ Present the evaluation as:
 
 ### Company Research Checklist
 - [ ] Checked company website (mission, values, recent news)
-- [ ] Checked review sites (Glassdoor, Jobindex, etc.)
+- [ ] Checked review sites (Glassdoor, AmbitionBox; for law firms also Legally India and published internship-experience write-ups)
 - [ ] Checked LinkedIn for team size, recent hires, connections
 - [ ] Checked media for restructuring, growth, or workplace issues
 - [ ] Identified network contacts who may know the team/manager

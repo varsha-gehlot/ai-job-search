@@ -393,3 +393,17 @@ The section order varies by role type:
 4. Professional Experience (reverse chronological)
 5. Publications & Awards
 6. References
+
+**For Indian legal roles (this fork - corporate, contracts, compliance, in-house, IP, legal research):**
+1. Profile statement - practice area, PQE, and the kind of work done (e.g. "corporate-commercial associate with 1.5 years PQE in contract drafting and due diligence")
+2. Professional Experience - law firm / in-house roles with PQE dates; bullets name the *type* of matter and the documents handled (SHA, SPA, NDA, MSA, vendor agreements, due diligence reports, board resolutions, ROC filings, trademark applications), never client names unless public
+3. Education - law school, degree (BA LLB / BBA LLB / LLB / LLM), batch years, and CGPA or percentage if the user wants it shown
+4. Internships - firm or company, team, dates, and one line of work done each. Indian legal recruiters read this section closely for junior roles; keep it, but cut the oldest or least relevant internships first when space is short
+5. Skills - drafting and review, legal research (SCC Online, Manupatra, Westlaw India, LexisNexis), relevant statutes the profile genuinely supports, CLM or other tools
+6. Moot courts, publications (law journals, blog posts), certifications (e.g. diploma or LawSikho courses) - only those the profile shows
+7. Languages
+8. Bar Council enrolment (state and year) or AIBE status - only if the user confirms it, and only as a single line
+
+Leave out date of birth, marital status, father's name, religion and a photo unless a posting explicitly asks: older Indian resume formats include them, but they add no value and invite bias. "Declaration" lines ("I hereby declare that the above information is true...") are also unnecessary.
+
+**Internship applications:** a CV for an internship leads with Education (current year of study), then Internships, then Moots and Publications. If the user wants a 1-page internship CV, that is an exception to the "Page Budget - Hard 2-Page Limit" rule above and must be agreed with them first.

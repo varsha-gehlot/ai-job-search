@@ -17,7 +17,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ### Identity
 - **Name:** [YOUR_NAME]
-- **Location:** [YOUR_CITY], [YOUR_COUNTRY] ([YOUR_COMMUTE_CONSTRAINTS])
+- **Location:** [YOUR_CITY], India (open to any city in India, on-site or hybrid, and to remote roles that hire from India)
 - **Languages:**
   | Language | Level |
   |----------|-------|
@@ -31,6 +31,14 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 - **Status:** [YOUR_EMPLOYMENT_STATUS]
 - **LinkedIn headline:** "[YOUR_LINKEDIN_HEADLINE]"
+
+### Job Search Target
+<!-- Set 2026-12-09 from the user's request. /scrape and the fit evaluation read this. -->
+- **Domain:** legal, **non-litigation only** - corporate and commercial, contracts, in-house legal, compliance and regulatory, legal operations, IP prosecution and filing, legal research and writing, LPO, paralegal
+- **Experience:** about 1-2 years; open to **jobs (0-3 years band) and internships**
+- **Where:** India (any city) or remote
+- **Portals used:** LinkedIn, Naukri, Indeed, foundit, LawBhoomi, Lawctopus, Himalayas, Remote.com, Glassdoor, CareerHound (site URL still to confirm)
+- **Cadence:** a daily search that stores new postings and writes a dated history (`job_scraper/history/`)
 
 ### Work authorization
 <!-- One entry per country you apply in, always naming the country, entries separated by "; ".
@@ -86,13 +94,18 @@ Gate in 04-job-evaluation.md; /setup asks. -->
 
 ### Target Sectors
 <!-- Industries and companies you're targeting -->
+- Law firms - corporate, commercial, M&A, regulatory and IP (non-contentious) practices
+- In-house legal teams - Indian companies, startups, MNCs and global capability centres in India
+- Legal process outsourcing, legal research and legal-tech companies
+- Remote legal operations, contracts and paralegal roles that hire from India
 - [SECTOR_1]: [EXAMPLE_COMPANIES]
-- [SECTOR_2]: [EXAMPLE_COMPANIES]
 
 ### Deal-breakers
 <!-- Hard constraints on job search. Language requirements are handled separately and
 automatically from your Languages table above - don't duplicate them here. -->
-- [DEALBREAKER_1]
+- Litigation, disputes or court-practice roles (including litigation chambers and arbitration practice)
+- Roles requiring 4+ years of PQE
+- Remote roles restricted to another country, or roles requiring relocation outside India
 - [DEALBREAKER_2]
 
 ## Repo Structure
@@ -100,6 +113,7 @@ automatically from your Languages table above - don't duplicate them here. -->
 - `cover_letters/` - LaTeX cover letters (custom cover.cls template)
 - `.claude/skills/` - AI skill definitions for the application workflow
 - `.agents/skills/` - Job portal CLIs copied in from community-portals (none shipped)
+- `job_scraper/` - `/scrape` state (`seen_jobs.json`) and the readable history (`history/YYYY-MM-DD.md`, `history/all_jobs.csv`, `history/index.md`)
 
 ## Workflow for New Job Applications
 1. User provides a job posting (URL or text)

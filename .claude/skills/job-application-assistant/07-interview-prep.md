@@ -56,6 +56,27 @@ Keep answers to 1-2 minutes. Be specific. End with what you learned or would do 
 ### "Why this company specifically?"
 > Customize per company. Must reference: specific projects, company values, market position, or team structure. Never give a generic answer.
 
+### "Why corporate / non-litigation and not litigation?" (Indian legal interviews ask this often)
+> [PREPARE YOUR ANSWER - a positive reason drawn from actual work you enjoyed (drafting, transactions, advisory, compliance), not a criticism of litigation]
+
+### "What is your current and expected CTC, and your notice period?"
+> [PREPARE YOUR ANSWER - know your figures in LPA and your notice period before the call; the user supplies these, never estimate them]
+
+## Indian Legal Interview Rounds (this fork)
+
+Junior legal roles in India usually run 2-4 rounds: an HR screen, a **technical round** with an associate or counsel, often a **drafting or research test**, then a partner / GC round. Prepare for each from the posting's practice area; the candidate's own matters come from `01-candidate-profile.md`.
+
+**Technical questions that recur at 0-3 years PQE** (prepare short, accurate answers with section numbers; verify each against the bare act before relying on it):
+- Contracts (Indian Contract Act 1872): essentials of a valid contract; void vs voidable; indemnity vs guarantee; consideration and privity; liquidated damages and penalty; force majeure vs frustration.
+- Drafting: what goes into an NDA, MSA or SHA; limitation of liability, indemnity, termination, governing law and dispute resolution clauses; tag-along, drag-along, ROFR / ROFO, anti-dilution in SHAs; representations vs warranties; conditions precedent in an SPA.
+- Corporate (Companies Act 2013): private vs public company; board vs shareholder approvals (ordinary vs special resolution); related-party transactions; due diligence checklist and red flags; ROC filings.
+- Regulatory: FDI routes under FEMA; SEBI LODR disclosure basics for listed clients; DPDP Act 2023 (data fiduciary obligations, consent, penalties); POSH Act compliance; labour codes basics.
+- IP (for IP roles): trademark registration process and classes, opposition timelines, copyright vs trademark protection.
+
+**Drafting / research test:** usually 30-90 minutes - redline a clause, draft a short agreement or legal notice reply, or write a research note on a question. Practise with a timer; structure every note as Issue, Law, Analysis, Conclusion.
+
+**Questions to ask in a legal interview:** "How is work allocated between associates and partners / counsel?", "What share of the work is transactional versus advisory and compliance?" (also confirms the role is non-litigation), "Which practice areas would I support in the first six months?", "How are associates trained on drafting?".
+
 ## Questions You Should Ask Interviewers
 
 ### About the Role

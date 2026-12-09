@@ -112,6 +112,10 @@ ALLOWED_PERMISSIONS = {
     # the script refuses any --out that does not end in .html.
     "Bash(python tools/html_report.py:*)",
     "Bash(python3 tools/html_report.py:*)",
+    # India legal fork: /scrape Step 4.9. Reads job_scraper/seen_jobs.json,
+    # writes only under job_scraper/history/, never fetches.
+    "Bash(python tools/job_history.py:*)",
+    "Bash(python3 tools/job_history.py:*)",
 }
 
 # Rules that must stay in .claude/settings.json permissions.ask. An ask rule
@@ -331,6 +335,9 @@ ALLOWED_SKILL_TOOLS = {
     "Bash(python3 tools/posting_guard.py:*)",
     "Bash(python tools/scrape_state.py:*)",
     "Bash(python3 tools/scrape_state.py:*)",
+    # India legal fork: /scrape Step 4.9 writes the readable job history.
+    "Bash(python tools/job_history.py:*)",
+    "Bash(python3 tools/job_history.py:*)",
 }
 
 # The tools a shipped .claude/agents/*.md may list. These agents read untrusted
