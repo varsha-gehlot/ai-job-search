@@ -227,7 +227,7 @@ python3 tools/listing_links.py "<temp dir>/<name>.html" --base '<page URL>' --ma
 | `https://legalalphabet.com/india/jobs/entry-level` | `/job/` | `.` | Small, but squarely in band |
 | `https://www.livelaw.in/job-updates` | `/job-updates/[a-z0-9-]+-[0-9]+$` | `.` | Includes PSU / government legal posts and some litigation firms |
 | `https://internshala.com/internships/law-internship/` | `/internship/detail/` | `.` | Titles are generic ("Law/Legal"): take the company from the URL slug after `-at-` |
-| `https://himalayas.app/jobs/api?limit=20&q=legal` | (JSON API) | - | Read the JSON directly; keep only roles whose location restrictions include India, APAC or worldwide |
+| `https://himalayas.app/jobs/api/search?q=legal&country=India`, then `...?q=paralegal&worldwide=true` | (JSON API) | - | Read the JSON directly (`pubDate` is a unix timestamp). Use `/jobs/api/search`: the plain `/jobs/api?q=` ignores the query. Keep only roles whose location restrictions include India, APAC or worldwide |
 
 A page that fails, or returns 0 links, is logged in the run summary and covered by WebSearch for that board; do not retry it in the same run.
 
