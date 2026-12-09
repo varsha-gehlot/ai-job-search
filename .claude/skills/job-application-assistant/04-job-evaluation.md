@@ -61,6 +61,8 @@ The candidate wants **legal-domain, non-litigation** work in **India or remote**
 | **Litigation** | The role's main work is litigation, disputes, arbitration practice, court appearances or drafting pleadings; or it is a litigation chamber / "Office of Adv." with no stated corporate-advisory focus | A minor contentious component in a mainly advisory role ("liaise with external counsel on disputes", "legal notices") |
 | **Experience** | Minimum of 4+ years PQE, or a senior title whose band is clearly above the candidate | Minimum of exactly 3 years; or the posting says "PQE" and the profile's experience is not clearly post-qualification |
 | **Qualification** | Requires a foreign licence (US bar, ABA paralegal certificate, UK SRA) | Requires Bar Council enrolment / AIBE, CS (ICSI), LLM, or a named certification the profile does not show |
+| **Academic eligibility** | Open only to graduates of named institutions the candidate did not attend ("NLU graduates only"), or a minimum degree mark above the candidate's (CLAUDE.md, **Eligibility limits**) | Prefers named institutions or a mark without requiring it |
+| **Pay** | - | Stated CTC or stipend below the candidate's minimum (CLAUDE.md, **Pay**) |
 | **Remote eligibility** | Remote but restricted to another country | Remote and silent on where it hires from |
 | **Internship** | - | "Only currently enrolled students"; unpaid; offline-only in a city the candidate has not named |
 
@@ -120,7 +122,7 @@ Does the role and company culture match the behavioral profile?
 - Requires relocation: FAIL (deal-breaker)
 - Frequent international travel: FLAG (discuss with user)
 
-**This fork (India / remote):** any city in India, on-site or hybrid, is PASS - the user asked for India or remote. Until the user names a home city or preferred cities, add a one-line note with the city so they can judge relocation. Remote roles open to India, APAC or worldwide: PASS. Remote roles restricted to another country, or roles requiring a move abroad: FAIL.
+**This fork (India / remote):** any city in India, on-site or hybrid, is PASS - the user asked for India or remote, and will relocate. Cities and regions listed as preferred under **Where** in CLAUDE.md score as a plus; other Indian cities PASS with a one-line note naming the city. Remote roles open to India, APAC or worldwide: PASS. Remote roles restricted to another country, or roles requiring a move abroad: FAIL.
 
 ### 5. Career Alignment & Motivation (0-100)
 Does this role advance career goals and contain tasks that energize?

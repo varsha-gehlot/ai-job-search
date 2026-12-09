@@ -99,6 +99,12 @@ contract analyst legal
 contracts executive drafting review
 legal operations associate
 CLM contract lifecycle management legal
+contract administrator
+CLM specialist
+legal operations analyst
+contract specialist SAP
+rights and permissions executive publishing
+royalty contracts executive
 ```
 
 #### Human / browser
@@ -249,6 +255,12 @@ The user does not want litigation. Decide on the title first, then on the postin
 - Drop bands whose minimum is 4 years or more, and senior titles (Senior Associate, Principal Associate, Senior Manager, Head, Director, General Counsel, Partner) unless the posting's own band says 0-3 years.
 - A posting that states no band is kept and marked "exp. not stated".
 
+### Eligibility and pay filter
+
+- **Drop** postings open only to graduates of named institutions the candidate did not attend ("NLU graduates only", "from NLUs / top-10 law schools only"), and postings whose minimum degree mark is above the candidate's (see **Eligibility limits** in CLAUDE.md; "60% in LL.B." is the common bar). Record the reason in `skip_reason`.
+- A posting that only *prefers* NLU graduates or a mark is kept with "⚠ prefers NLU / <mark>".
+- **Flag** "⚠ pay below minimum" when the stated CTC or stipend is below the minimum under **Pay** in CLAUDE.md. Internship stipends are flagged, not dropped.
+
 ### Internship rules
 
 - Keep internships in the legal domain (non-litigation per the filter above).
@@ -264,7 +276,7 @@ The user does not want litigation. Decide on the title first, then on the postin
 ## Location Filter
 
 - **Acceptable:** any city in India, on-site or hybrid (Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Chennai, Kolkata, Jaipur, Ahmedabad and others), and remote roles that hire from India.
-- **Home city:** [YOUR_CITY] - not yet given. Once the user names it (or preferred cities), list those first in results and note relocation for the others.
+- **Preferred:** the cities and regions under **Where** in CLAUDE.md (the user will relocate). List those first in results; for other Indian cities add the city so the user can judge the move.
 - **Too far:** roles that require relocating outside India.
 
 ## Language Filter
