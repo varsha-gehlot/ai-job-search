@@ -116,6 +116,10 @@ ALLOWED_PERMISSIONS = {
     # writes only under job_scraper/history/, never fetches.
     "Bash(python tools/job_history.py:*)",
     "Bash(python3 tools/job_history.py:*)",
+    # India legal fork: /scrape Step 1c direct listing pages. Offline; reads
+    # one HTML file from the system temp dir, prints JSON, writes nothing.
+    "Bash(python tools/listing_links.py:*)",
+    "Bash(python3 tools/listing_links.py:*)",
 }
 
 # Rules that must stay in .claude/settings.json permissions.ask. An ask rule

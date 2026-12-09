@@ -37,7 +37,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 - **Domain:** legal, **non-litigation only** - corporate and commercial, contracts, in-house legal, compliance and regulatory, legal operations, IP prosecution and filing, legal research and writing, LPO, paralegal
 - **Experience:** about 1-2 years; open to **jobs (0-3 years band) and internships**
 - **Where:** India (any city) or remote
-- **Portals used:** LinkedIn, Naukri, Indeed, foundit, LawBhoomi, Lawctopus, Himalayas, Remote.com, Glassdoor, CareerHound (site URL still to confirm)
+- **Portals used:** LinkedIn, Naukri, Indeed, foundit, LawBhoomi, Lawctopus, Himalayas, Glassdoor, CareerHound (site URL still to confirm); Remote.com's job board closed in 2026
 - **Cadence:** a daily search that stores new postings and writes a dated history (`job_scraper/history/`)
 
 ### Work authorization
